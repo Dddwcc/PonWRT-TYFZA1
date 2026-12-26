@@ -1,0 +1,6 @@
+#!/bin/sh
+# Default to MaoFan theme; keep Argon selectable in LuCI.
+uci -q get luci.themes.Maofan >/dev/null 2>&1 || uci -q set luci.themes.Maofan=/luci-static/maofan
+uci -q set luci.main.mediaurlbase=/luci-static/maofan
+uci commit luci
+exit 0
