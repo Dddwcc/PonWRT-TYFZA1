@@ -88,6 +88,6 @@ if ! make -j"$JOBS" world; then
         fi
     done
     echo "=== BUILD FAILED: -j1 package install tail ==="
-    (cd "$TREE" && make -j1 -C package install V=s 2>&1 | tail -120)
+    (cd "$TREE" && make package/install V=s 2>&1 | tail -160)
     exit 1
 fi
