@@ -77,4 +77,17 @@ else
         --stock "${TYFZA1_STOCK_INPUTS:-$PROJECT/analysis/private/live-files}"
     python3 "$PROJECT/tools/prepare_wifi_runtime.py" "$TREE/files" --openwrt-tree "$TREE"
 fi
-make -j"$JOBS" world
+if ! make -j"$JOBS" world; then
+    echo "=== BUILD FAILED: disk usage ==="
+    df -h "$TREE" /tmp
+    echo "=== BUILD FAILED: package error logs ==="
+    find "$TREE/logs" -type f 2>/dev/null | while IFS= read -r log; do
+        if grep -qiE "Error [0-9]+|No rule to make|No space left|Cannot|failed" "$log"; then
+            echo "--- $log"
+            tail -40 "$log"
+        fi
+    done
+    echo "=== BUILD FAILED: -j1 package install tail ==="
+    (cd "$TREE" && make -j1 -C package install V=s 2>&1 | tail -120)
+    exit 1
+fi

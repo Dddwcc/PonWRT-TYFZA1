@@ -23,8 +23,6 @@ mkdir -p "$TREE/package/maofan"
 rsync -a --delete "$PORT/packages/maofan/" "$TREE/package/maofan/"
 mkdir -p "$TREE/package/honk"
 rsync -a --delete "$PORT/packages/honk/" "$TREE/package/honk/"
-mkdir -p "$TREE/package/v2ray-geodata"
-rsync -a --delete "$PORT/packages/v2ray-geodata/" "$TREE/package/v2ray-geodata/"
 cp "$PORT/host-patches/211-dnsmasq-ubus-lifetime.patch" \
     "$TREE/package/network/services/dnsmasq/patches/211-dnsmasq-ubus-lifetime.patch"
 # hostapd patches apply to its unpacked source, not the OpenWrt tree root.
